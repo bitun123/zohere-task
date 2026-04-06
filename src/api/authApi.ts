@@ -1,8 +1,3 @@
-/**
- * API Layer — authApi.ts
- * All raw persistence logic: localStorage access, password hashing.
- * No UI, no Zustand, no React — pure data functions.
- */
 
 export interface UserRecord {
   id: string;
@@ -17,12 +12,10 @@ export type SessionUser = Omit<UserRecord, 'passwordHash'>;
 const USERS_KEY = 'finance_users';
 const SESSION_KEY = 'finance_session';
 
-// ─── Password hashing (client-side only, not production-grade) ───────────────
+
 export function hashPassword(password: string): string {
   return btoa(encodeURIComponent(password));
 }
-
-// ─── User registry ────────────────────────────────────────────────────────────
 export function getUsers(): UserRecord[] {
   try {
     const raw = localStorage.getItem(USERS_KEY);
@@ -36,7 +29,6 @@ export function saveUsers(users: UserRecord[]): void {
   localStorage.setItem(USERS_KEY, JSON.stringify(users));
 }
 
-// ─── Session persistence ─────────────────────────────────────────────────────
 export function getSession(): SessionUser | null {
   try {
     const raw = localStorage.getItem(SESSION_KEY);
@@ -54,7 +46,7 @@ export function saveSession(user: SessionUser | null): void {
   }
 }
 
-// ─── Auth operations ──────────────────────────────────────────────────────────
+
 export function attemptLogin(
   email: string,
   password: string
